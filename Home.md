@@ -23,7 +23,7 @@ These options are part of the scheme in use (e.g. `Blackly` or `Tradimo`). Indiv
 
 Structural Options:
 * `hover_config` - controls a comma separated list of strings that control which data is shown in the hover tooltips. Please refer to the hover tooltip section for details.
-* `mutliple_tabs` - If set to False all datas, indicators and observers will be placed in one tab titled `Plots`. If set to True they will go into individual tabs titled `Datas`, `Indicators` and `Observers`. Nevertheless tab group can still be modified using option `plottab`. A setted `plottab` will ignore the `multiple_tabs` option.
+* `multiple_tabs` - If set to False all datas, indicators and observers will be placed in one tab titled `Plots`. If set to True they will go into individual tabs titled `Datas`, `Indicators` and `Observers`. Nevertheless tab group can still be modified using option `plottab`. A setted `plottab` will ignore the `multiple_tabs` option.
 * `show_headline` - Places a headline on top of the result page
 
 Special  Options: 
