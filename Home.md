@@ -1,6 +1,5 @@
 Welcome to the backtrader_bokeh wiki!
 
-Welcome to the backtrader_bokeh wiki!
 
 ## BacktraderPlotting Options ##
 The class `BacktraderPlotting` accepts the following special options:
