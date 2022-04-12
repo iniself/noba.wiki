@@ -28,6 +28,7 @@ Structural Options:
 
 Special  Options: 
 * `force_plot_legend` - Because of the backtrader's bug, observer or indicators cannot display their legend completely. If this option is true, all legend will be forced to be displayed
+* `autostart` - If the option is true, the browser automatically be opened
 
 ## Hover Tooltips
 By default all data lines in a figure are also placed in the corresponding hover tooltip. More data lines can be added using the scheme option `hover_tooltip_config`. It consists of a comma separated list of 2 object type descriptions connected with a -. Each has to be one of:
