@@ -90,7 +90,7 @@ The `OptBrowser` will start a web server to run an interactive web app to browse
 
 **Example:**
 ```python
-result = cerebro.run(optreturn=True)
+result = cerebro.run(optreturn=False)
 
 b = BacktraderPlotting(style='bar', scheme=Tradimo())
 browser = OptBrowser(b, result)
