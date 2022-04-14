@@ -26,7 +26,7 @@ Structural Options:
 * `multiple_tabs` - If set to False all datas, indicators and observers will be placed in one tab titled `Plots`. If set to True they will go into individual tabs titled `Datas`, `Indicators` and `Observers`. Nevertheless tab group can still be modified using option `plottab`. A setted `plottab` will ignore the `multiple_tabs` option.
 * `show_headline` - Places a headline on top of the result page
 
-Special  Options: 
+## Special  Options: 
 * `force_plot_legend` - Because of the backtrader's bug, observer or indicators cannot display their legend completely. If this option is true, all legend will be forced to be displayed
 * `autostart` - If the option is true, the browser automatically be opened
 
