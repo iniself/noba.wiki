@@ -94,7 +94,7 @@ Backtrader_Bokeh 涉及到需要传入参数几个函数：
 * Options affecting the plotting behavior of individual lines：该配置对应绘图对象的 **plotlines** 配置
 * Options affecting the SYSTEM wide plotting options：Backtrader 最上层的配置和某个主题的配置
 
-Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了大部分 Backtrader 配置的前提下[^1]，Backtrader_Bokeh 根据 Bokeh 的需要还增加了大量配置。简言之，`Backtrader_Bokeh'Options = Backtrader'Options + Bokeh'Options`
+Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了大部分 Backtrader 配置的前提下，Backtrader_Bokeh 根据 Bokeh 的需要还增加了大量配置。简言之，`Backtrader_Bokeh'Options = Backtrader'Options + Bokeh'Options`
 
 ##  “系统”和“主题”的绘图选项
 
@@ -322,7 +322,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    b = BacktraderBokeh(plotconfig=plotconfig)
    cerebro.plot(b)
    ```
-   **局部绘图**选项[^2]：
+   **局部绘图**选项：
 1.  `plot`
    * `bool`
    * 是否绘制此图
@@ -354,7 +354,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
              
      cerebro.addobserver(MyBroker)
      ```
-6. `其他局部绘图选项`[^3]
+6. `其他局部绘图选项`
    * ```python
      plotinfo = dict(plot=True, # 是否绘制
                      subplot=True, # 是否绘制成子图
@@ -381,7 +381,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 
 1. `autostart`
    * `bool`
-   * 是否自动打开浏览器。**live mode 和 参数优化模式时都不会自动打开浏览器**[^4]
+   * 是否自动打开浏览器。**live mode 和 参数优化模式时都不会自动打开浏览器**
    * `BacktraderBokeh(autostrart=True)` 和 `BacktraderBokehOptBrowser(autostrart=True)`
 2. `address`
    * `str`
@@ -391,8 +391,3 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    * `int`
    * 网页端口。默认是 80 端口，如果被占用可自行设置其他端口
    * `BacktraderBokehOptBrowser(address='localhost', port=8889` (**参数优化模式**) 和 `cerebro.addanalyzer(address='localhost', port=9889)` (**Live Mode**)
-
-[^1]: 有些选项丢弃了，原因是不适合。请自行摸索，本文难以详述
-[^2]: 本文仅仅列举部分，除了 Backtrader_Bokeh 特有选项外，更多详细请参考 https://backtrader.com/docu/plotting/plotting/
-[^3]: 关于 plotlines 请查阅 https://backtrader.com/docu/plotting/plotting/ 
-[^4]: 在常规模式下通过 BacktraderBokeh(autostrart=) 传参无效果，该模式默认自动打开浏览器
