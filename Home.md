@@ -113,7 +113,8 @@ browser = OptBrowser(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn=
 browser.start()
 ```
 
-### Ordered Results
+### Ordered Results[^1]
+[^1]: ordered
 When dealing with a huge set of optimization results then the number of displayed results can be limited by using the parameter `num_result_limit`.
 Also the list of results can be sorted by column by providing the parameter `sortcolumn` with a name of a column. Parameter `sortasc` control if sorting will be ascending or descending.
 
