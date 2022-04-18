@@ -1,4 +1,4 @@
-用过 Backtrader 都知道它的可视化是用的 `matplotlib` , 好处是开箱即用，因为 `matplotlib` 是 Backtrader的默认可视化后端，但缺点就是 `matplotlib`的绘图还是不够日常需要。要说到图片文字的展示能力，我们熟悉的 HTML + JS + CSS 才是王道。那么有没有一个可以在浏览器展示策略数据和分析结果的呢？答案就是 Backtrader和 Bokeh 的结合产品：[Welcome to backtrader_bokeh | backtrader_bokeh (iniself.github.io)](https://iniself.github.io/backtrader_bokeh/)
+用过 Backtrader 都知道它的可视化是用的 `matplotlib` , 好处是开箱即用，因为 `matplotlib` 是 Backtrader的默认可视化后端，但缺点就是 `matplotlib`的绘图还是不够日常需要。说到图片文字的展示，有没有可能在浏览器里展示策略数据和分析结果的呢？答案就是 Backtrader和 Bokeh 的结合产品：[Welcome to backtrader_bokeh | backtrader_bokeh (iniself.github.io)](https://iniself.github.io/backtrader_bokeh/)
 
 `Backtrader_Bokeh`继承自[backtrader_plotting](https://github.com/verybadsoldier/backtrader_plotting) and [btplotting](https://github.com/happydasch/btplotting) ，对两者的问题做了修正并且计划推出更加适合量化框架 Backtrader 的一系列新特性。欢迎来 github 上关注及讨论
 
@@ -67,7 +67,7 @@
 
 Backtrader_Bokeh 涉及到需要传入参数几个函数：
 
-* Live mode 时
+* Live Mode 时
   ```python
   cerebro.addanalyzer(...)
   ```
@@ -109,7 +109,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    * `BacktraderBokeh(scheme=Blackly())`
 3. `filename`
    * `str`
-   * 在常规回测时，用指定的文件名代替 Backtrader_Bokeh 默认的临时文件名。 **仅适应于生成的静态网页，所以在 “live mode” 和“参数优化” 时此选项无效**
+   * 在常规回测时，用指定的文件名代替 Backtrader_Bokeh 默认的临时文件名。 **仅适应于生成的静态网页，所以在 “Live Mode” 和“参数优化” 时此选项无效**
    * `BacktraderBokeh(filename='yourfile.html')`
 4. `output_mode`
    * `str`
@@ -382,7 +382,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 
 1. `autostart`
    * `bool`
-   * 是否自动打开浏览器。**live mode 和 参数优化模式时都不会自动打开浏览器**
+   * 是否自动打开浏览器。**Live Mode 和 参数优化模式时都不会自动打开浏览器**
    * `BacktraderBokeh(autostrart=True)` 和 `BacktraderBokehOptBrowser(autostrart=True)`
 2. `address`
    * `str`
