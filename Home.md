@@ -1,8 +1,8 @@
 Welcome to the backtrader_bokeh wiki!
 
 
-## BacktraderPlotting Options ##
-The class `BacktraderPlotting` accepts the following special options:
+## BacktraderBokeh Options ##
+The class `BacktraderBokeh` accepts the following special options:
 * `scheme` - a scheme object for rendering
 * `filename` - output filename
 * `plotconfig` - a Python dictionary with individual plot options as described below
@@ -14,12 +14,12 @@ All other options will be interpreted as scheme parameters and will be directly 
 
 **Example:**
 ```
-b = BacktraderPlotting(style='line', scheme=Blackly(), output_mode='memory', legend_text_color='#ff0000')
+b = BacktraderBokeh(style='line', scheme=Blackly(), output_mode='memory', legend_text_color='#ff0000')
 ```
 
 ## Scheme Options
 Scheme options change the way the resulting web pages are rendered. These include style option (like the color and background) but also structural options (like will tabs be automatically used).
-These options are part of the scheme in use (e.g. `Blackly` or `Tradimo`). Individual options can also be passed as parameters to the `BacktraderPlotting` object.
+These options are part of the scheme in use (e.g. `Blackly` or `Tradimo`). Individual options can also be passed as parameters to the `BacktraderBokeh` object.
 
 Structural Options:
 * `hover_tooltip_config` - controls a comma separated list of strings that control which data is shown in the hover tooltips. Please refer to the hover tooltip section for details.
@@ -74,7 +74,7 @@ Normally in `backtader` the plotting configuration is done inside the strategy c
             subplot=True,
         ),
     }
-    b = BacktraderPlotting(style='bar', scheme=Tradimo(), plotconfig=plotconfig)
+    b = BacktraderBokeh(style='bar', scheme=Tradimo(), plotconfig=plotconfig)
     cerebro.plot(b)
 ```
 
@@ -92,7 +92,7 @@ The `OptBrowser` will start a web server to run an interactive web app to browse
 ```python
 result = cerebro.run(optreturn=False)
 
-b = BacktraderPlotting(style='bar', scheme=Tradimo())
+b = BacktraderBokeh(style='bar', scheme=Tradimo())
 browser = OptBrowser(b, result)
 browser.start()
 ```
@@ -108,7 +108,7 @@ def get_pnl_gross(strats):
     a = strats[0].analyzers.tradeanalyzer.get_analysis()
     return a.pnl.gross.total if 'pnl' in a else 0
 
-b = BacktraderPlotting(style='bar', scheme=Tradimo())
+b = BacktraderBokeh(style='bar', scheme=Tradimo())
 browser = OptBrowser(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
 browser.start()
 ```
@@ -126,7 +126,7 @@ def df(optresults):
 
 usercolumns = {'Profit & Loss': df}
 
-b = BacktraderPlotting(style='bar', scheme=Tradimo())
+b = BacktraderBokeh(style='bar', scheme=Tradimo())
 browser = OptBrowser(b, optres, usercolumns=usercolumns, sortcolumn='Profit & Loss', sortasc=False)
 
 browser.start()
