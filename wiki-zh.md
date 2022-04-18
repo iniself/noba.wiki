@@ -94,7 +94,8 @@ Backtrader_Bokeh 涉及到需要传入参数几个函数：
 * Options affecting the plotting behavior of individual lines：该配置对应绘图对象的 **plotlines** 配置
 * Options affecting the SYSTEM wide plotting options：Backtrader 最上层的配置和某个主题的配置
 
-Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了大部分 Backtrader 配置的前提下，Backtrader_Bokeh 根据 Bokeh 的需要还增加了大量配置。简言之，`Backtrader_Bokeh'Options = Backtrader'Options + Bokeh'Options`
+Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了大部分 Backtrader 配置的前提下[^1]，Backtrader_Bokeh 根据 Bokeh 的需要还增加了大量配置。简言之，`Backtrader_Bokeh'Options = Backtrader'Options + Bokeh'Options`
+[^1]: 有些选项丢弃了，原因是不适合。请自行摸索，本文难以详述
 
 ##  “系统”和“主题”的绘图选项
 
