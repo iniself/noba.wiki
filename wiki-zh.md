@@ -99,55 +99,55 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 
 ##  “系统”和“主题”的绘图选项
 
-1. `style`
+1. **style**
    * `str`
    * 控制主图显示的类型。`single`显示收盘价的线条图，`bar` 或则 `candle`显示包含了开盘价、收盘价、最高价、最低价的 K 线柱状图
    * `BacktraderBokeh(style='bar')`
-2. `scheme`
+2. **scheme**
    * `object`
    * 告诉 Backorder_Bokeh 绘图时选择哪个主题：目前有两个主题 Blackly（深色主题）和 Tradimo（浅色主题）
    * `BacktraderBokeh(scheme=Blackly())`
-3. `filename`
+3. **filename**
    * `str`
    * 在常规回测时，用指定的文件名代替 Backtrader_Bokeh 默认的临时文件名。 **仅适应于生成的静态网页，所以在 “Live Mode” 和“参数优化” 时此选项无效**
    * `BacktraderBokeh(filename='yourfile.html')`
-4. `output_mode`
+4. **output_mode**
    * `str`
    * 在常规回测时:
      `save`：只保存文件，不打开浏览器
      `show`：保存文件同时打开浏览器
      `memory`：不保存文件，但返回模型
-5. `use_default_tabs`
+5. **use_default_tabs**
    * `bool`
    * 如果设置成 `true` ，则默认的网页 tab 将会添加进去
    * `BacktraderBokeh(use_default_tabs=False)`
-6. `tabs`
+6. **tabs**
    * `list`
    * 在网页中希望添加的 tab。在 `use_default_tabs=False` 生效
    * ```python
      from backtrader_bokeh.tabs.analyzer import AnalyzerTab
      BacktraderBokeh(tabs=[AnalyzerTab])
      ```
-7. `show_headline`
+7. **show_headline**
    * `bool`
    * 是否显示设置页面标题
    * `BacktraderBokeh(show_headline=False)`
-8. `headline`
+8. **headline**
    * `str`
    * 改变页面标题。默认是 `Backtrader Backtesting Results`
    * `BacktraderBokeh(headline='Your backtrader')`
-9. `force_plot_legend`
+9. **force_plot_legend**
    * `bool`
    * 是否强制显示所有图例(legend)。当遇到有图列不显示时设置成 `True`
    * `BacktraderBokeh(force_plot_legend=True)`
-10. `hover_tooltip_config`
+10. **hover_tooltip_config**
     * `str`
      * 控制数据指向图形时的提示内容。在没有传入该参数时，Backtrader_Bokeh 会默认用该数据类型（Datas、Indicators、Observer）默认的方式提示。比如 Datas 会显示时间、开盘价、收盘价、最高价、最低价、交易量，但如果想显示额外数据，就需要用到这个选项
      * `IND-DATA`: 把 Indicators 的数据添加到主图(Datas)的 tooltip 
      * `DATA-OBS`: 把主图数据添加到Observer 
      * `IND-OBS`:   把 Indicators 的数据添加到 Observer
      * ……
-1.  `plotconfig`
+1.  **plotconfig**
     * `dict`
     * 用于控制 **局部绘图** 时的参数配置（具体见**局部绘图选项**）。Backtrader_Bokeh 的 `plotconfig` 相当于 [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)  中的 **Object-wide plotting options**
     * ```python
@@ -160,7 +160,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
       
       BacktraderBokeh(plotconfig=plotconfig)
       ```
-2.  `usercolumns`
+2.  **usercolumns**
     * `dict`
     * 自定义列可以添加到结果列表中，用于显示结果中感兴趣的特殊属性。要使用它，需要传递一个字典，其中键是列的标签，值是一个可调用的值，该值需要一个优化结果来计算属性。该参数只适用于**参数优化模式**
     * ```python
@@ -172,7 +172,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
       browser = BacktraderBokehOptBrowser(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
       browser.start()
       ```
-3.  `其他主题参数`
+3.  **其他主题参数**
     * ```
           def _set_params(self):
               self.multiple_tabs = False
@@ -324,15 +324,15 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    cerebro.plot(b)
    ```
    **局部绘图**选项：
-1.  `plot`
+1.  **plot**
    * `bool`
    * 是否绘制此图
    * `plot=True`
-2. `subplot`
+2. **subplot**
    * `bool`
    * 是否绘制成子图，否则将在主图中统一显示
    * `subplot=True`
-3. `plotmaster`
+3. **plotmaster**
    * `object`
    * 用哪个绘图对象作为自己的主图。比如默认情况下，indicators 是和 主图（股价、交易量）绘制在一起。通过如下代码可以把 indicators 单独绘制
    * ```python
@@ -341,11 +341,11 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
              self.sma5 = bt.indicators.SMA(period=5, subplot=True)
              self.sma10 = bt.indicators.SMA(period=10, plotmaster=sma5)
      ```
-4. `plotname`
+4. **plotname**
    * `str`
    * 图例名字
    * `plotname='somename'`
-5. `plotorder`
+5. **plotorder**
    * `int`
    * 各绘图对象在页面上的绘图顺序。数字越小则越在上面。默认所有为`0`。 下面代码会让 Observer 绘制在 Datas (股价、交易量等主图)
    * ```python
@@ -355,7 +355,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
              
      cerebro.addobserver(MyBroker)
      ```
-6. `其他局部绘图选项`
+6. **其他局部绘图选项**
    * ```python
      plotinfo = dict(plot=True, # 是否绘制
                      subplot=True, # 是否绘制成子图
@@ -380,15 +380,15 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 
 ## “浏览器”的配置
 
-1. `autostart`
+1. **autostart**
    * `bool`
    * 是否自动打开浏览器。**Live Mode 和 参数优化模式时都不会自动打开浏览器**
    * `BacktraderBokeh(autostrart=True)` 和 `BacktraderBokehOptBrowser(autostrart=True)`
-2. `address`
+2. **address**
    * `str`
    * 网页地址。如果是当地运行 Backtrader_Bokeh，则配置如下
    * `BacktraderBokehOptBrowser(address='localhost', port=8889` (**参数优化模式**) 和 `cerebro.addanalyzer(address='localhost', port=9889)` (**Live Mode**)
-3. `port`
+3. **port**
    * `int`
    * 网页端口。默认是 80 端口，如果被占用可自行设置其他端口
    * `BacktraderBokehOptBrowser(address='localhost', port=8889` (**参数优化模式**) 和 `cerebro.addanalyzer(address='localhost', port=9889)` (**Live Mode**)
