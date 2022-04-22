@@ -272,7 +272,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 ## “局部绘图”选项
 
 在 **前置知识** 中已经说过 局部选项 就是针对每个对象（比如某个指标）的 **plotinfo** 和 **plotlines**  的设置。在 Backtrader 配置此选项有 三种方式：
-1. 通过继承类：
+1. **通过继承类：**
    ```python
    class MY_SMA(bt.indicators.SMA):
    	params = (('barplot', True), ('bardist', 0.02))
@@ -289,7 +289,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
      
    cerebro.addstrategy(MyStrategy)
    ```
-2. 传参修改：
+2. **传参修改：**
    ```python
    class MyStrategy(bt.Strategy):
      def __init__(self):
@@ -307,7 +307,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
      
    cerebro.addstrategy(MyStrategy)
    ```
-3. Backtrader_Bokeh 多了一种可以在一个地方处理所有对象绘图参数的方法：
+3. **Backtrader_Bokeh 多了一种可以在一个地方处理所有对象绘图参数的方法：**
    ```python
    class MyStrategy(bt.Strategy):
      def __init__(self):
@@ -323,7 +323,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    b = BacktraderBokeh(plotconfig=plotconfig)
    cerebro.plot(b)
    ```
-   **局部绘图**选项：
+**局部绘图**选项：
 1.  **plot**
    * `bool`
    * 是否绘制此图
