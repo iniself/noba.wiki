@@ -4,6 +4,11 @@
 
 社群：**908547278** (QQ群)  [Aui_Channel](https://t.me/aui_say) (TG)
 
+# 安装
+```
+pip install git+https://github.com/iniself/backtrader_bokeh
+```
+
 # 快速上手
 
 使用 Backtrader_Bokeh 非常容易，它对原 Backtrader 是无侵入的，你只需要在你的 Python 文件中如下引入就可以获得 Backtrader_Bokeh 所带来诸多好处。包括：
