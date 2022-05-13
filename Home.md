@@ -75,6 +75,25 @@ There are many ways to use Backtrader_Bokeh. This wiki only introduces three kin
   browser.start()
   ```
 
+# New Feature
+
+**We will put some content into there that are not easy to put into other chapter**
+* **How can additional DataFeeds be plotted:**  
+    By inheriting the method of datafeeds class and modifying the lines parameter, you can add datafeeds lines. But backtrader will not plot these lines, you just can use it in strategy. Since backtrader_ Bokeh `v0.0.9` , you can do it without additional work
+  ```python
+  from backtrader_bokeh import bt
+  class MyYahooData(bt.feeds.YahooFinanceCSVData):
+    lines = ('extradata',) #Add additional datafeed lines, which is backtrader's job
+    extradataline = {  #Note! 'extradataline' is 'extradata' + 'line'. If wrong or is not set, line still be plotted according to the default method
+        # All options in 'plotinfo' can be set in the following
+        'plotname':"linename",
+        'subplot':True
+        ...
+    }    
+    ...
+  ```
+  As above, plotting additional data lines does not require you to do any additional work, unless you want to customize the plot of line via the option of 'extradataline'. In generally, default is ok
+
 # List of Options 
 
  First, introduce some functions that need to pass in arguments:
@@ -118,50 +137,50 @@ Backtrader_Bokeh also configures plot's options like above. Backtrader_Bokeh's o
         data.plotinfo.plotstyle = 'bar'      
         ```
    * `bt.Bokeh(style='bar')`
-1. **scheme**
+2. **scheme**
    * `object`
    * Plot Scheme. There are currently two schemes: blackly (dark theme) and tradimo (light theme)
    * `bt.Bokeh(scheme=bt.schemes.Blackly())`
-2. **filename**
+3. **filename**
    * `str`
    * In Normal Mode, the specified file name is used instead of the Backtrader_Bokeh default temporary file name. *\* This option is only applicable to static web pages, so it is invalid in "Live Mode" and "Optstrategy Mode"*
    * `bt.Bokeh(filename='yourfile.html')`
-3. **output_mode**
+4. **output_mode**
    * `str`
    * only Normal Mode:  
      `save`: save the file without opening the browser  
      `show`: save the file and opening the browser  
      `memory`: do not save the file, but return to the model
-4. **use_default_tabs**
+5. **use_default_tabs**
    * `bool`
    * If  `true`, the default web tabs will be added
    * `bt.Bokeh(use_default_tabs=False)`
-5. **tabs**
+6. **tabs**
    * `list`
    * Tabs you want to add in the web page. only be effectual when `use_default_tabs=False` 
    * ```python
      bt.Bokeh(tabs=[bt.tabs.AnalyzerTab])
      ```
-6. **show_headline**
+7. **show_headline**
    * `bool`
    * Headline show or not show
    * `bt.Bokeh(show_headline=False)`
-7. **headline**
+8. **headline**
    * `str`
    * Change headline content. Default is "Backtrader Backtesting Results"
    * `bt.Bokeh(headline='Your backtrader')`
-8. **force_plot_legend**
+9. **force_plot_legend**
    * `bool`
    * If True, all legends will be forced to plot. *\* Set to ` true` when legends dont be ploted*
    * `bt.Bokeh(force_plot_legend=True)`
-9.  **hover_tooltip_config**
+10.  **hover_tooltip_config**
     * `str`
      * Decide what is included in the tooltip. When this parameter is not passed in, tooltip is default (data, indicators, observer) . For example, data feed will display time, opening price, closing price, highest price, lowest price and trading volume. But if you want to display additional info, you need this option
      * `IND-DATA`: Add the indicators info to the tooltip in the figure of main Data Feed 
      * `DATA-OBS`: Add the Data feed info to the Observer
      * `IND-OBS`:   Add the Indicators info to the Observer
      * ……
-10. **plotconfig**
+11. **plotconfig**
     * `dict`
     * **Object-Wide plotting options** (detail on **Object-Wide plotting** options）。Backtrader_Bokeh's plotconfig is equivalent to [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)
     * ```python
@@ -174,7 +193,7 @@ Backtrader_Bokeh also configures plot's options like above. Backtrader_Bokeh's o
       
       BacktraderBokeh(plotconfig=plotconfig)
       ```
-11. **usercolumns**
+12. **usercolumns**
     * `dict`
     * Custom columns can be added to the results list to display special attributes of the results. To use it, you need to pass a dictionary, where the key is the label of the column, and the value is an callable value, which needs an optimization result to calculate the attribute. This option is only applicable to **Optstrategy Mode**
     * ```python
@@ -186,8 +205,8 @@ Backtrader_Bokeh also configures plot's options like above. Backtrader_Bokeh's o
       browser = bt.Opt(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
       browser.start()
       ```
-12. Other **Scheme** Options
-    * ```
+13. Other **Scheme** Options
+    * ```python
           def _set_params(self):
               self.multiple_tabs = False
               self.show_headline = True
