@@ -75,6 +75,23 @@ from backtrader_bokeh import bt
   browser.start()
   ```
 
+# 新特性
+**会在这里集中介绍一些不好单独放入其他内容的 Backtrader_Bokeh 内容**
+* **额外的 DataFeeds 数据如何被绘制：**  
+  通过继承 DataFeeds 类的方法，然后修改 lines 参数，你可以增加 DataFeeds 数据列，但 Backtrader 并不会绘制这些列数据，你只能在策略中使用它。从 Backtrader_Bokeh `v0.09` 版本后，你可以实现这一绘图功能，并且不需要做额外的工作
+  ```python
+  from backtrader_bokeh import bt
+  class MyYahooData(bt.feeds.YahooFinanceCSVData):
+    lines = ('extradata',) #增加额外的数据线，这是 Backtrader 需要的设置
+    extradataline = {  #注意这里是lines中字符 + line 这个后缀。如果不设置或则错误将不会生效，但依然能按默认方法绘制出 extradata 这条数据线
+        # plotinfo 中的选项都可以在下面进行设置
+        'plotname':"linename",  
+        'subplot':True
+        ...
+    }    
+    ...
+  ```
+  通过上面可以看到，绘制附加的数据线不需要你做任何额外的工作，除非你想通过 `extradataline` 这个选项来定制数据线的绘制方式，一般来说，不设置就默认的也可以
   
 
 # 参数列表
@@ -142,9 +159,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
 6. **tabs**
    * `list`
    * 在网页中希望添加的 tab。当 `use_default_tabs=False` 时生效
-   * ```python
-     bt.Bokeh(tabs=[bt.tabs.AnalyzerTab])
-     ```
+   * `bt.Bokeh(tabs=[bt.tabs.AnalyzerTab])`
 7. **show_headline**
    * `bool`
    * 是否显示页面标题
@@ -157,14 +172,14 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    * `bool`
    * 是否强制显示所有图例(legend)。当遇到有图列不显示时设置成 `True`
    * `bt.Bokeh(force_plot_legend=True)`
-10. **hover_tooltip_config**
+10.  **hover_tooltip_config**
     * `str`
      * 控制鼠标指向图形时的提示内容。在没有传入该参数时，Backtrader_Bokeh 会默认用该数据类型（Data Feed、Indicators、Observer）的默认方式提示。比如 Data Feed 会显示时间、开盘价、收盘价、最高价、最低价、交易量，但如果想显示额外数据，就需要用到这个选项
      * `IND-DATA`: 把 Indicators 的数据添加到主图 (Data Feed) 的 tooltip 
      * `DATA-OBS`: 把主图数据添加到 Observer 
      * `IND-OBS`:   把 Indicators 的数据添加到 Observer
      * ……
-11. **plotconfig**
+11.  **plotconfig**
     * `dict`
     * 用于控制 **局部绘图** 的参数配置（具体见**局部绘图选项**）。Backtrader_Bokeh 的 `plotconfig` 相当于 [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)  中的 **Object-wide plotting options**
     * ```python
@@ -177,7 +192,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
       
       BacktraderBokeh(plotconfig=plotconfig)
       ```
-12. **usercolumns**
+12.  **usercolumns**
     * `dict`
     * 自定义列可以添加到结果列表中，用于显示结果中感兴趣的特殊属性。要使用它，需要传递一个字典，其中键是列的标签，值是一个可调用的值，该值需要一个优化结果来计算属性。该参数只适用于**参数优化模式**
     * ```python
@@ -189,8 +204,8 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
       browser = bt.Opt(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
       browser.start()
       ```
-13. **其他主题参数**
-    * ```
+13.  **其他主题参数**
+    * ```python
           def _set_params(self):
               self.multiple_tabs = False
               self.show_headline = True
@@ -340,7 +355,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    b = bt.Bokeh(plotconfig=plotconfig)
    cerebro.plot(b)
    ```
-**局部绘图**的部分选项 *(只列举 plotinfo，关于 plotlines 的配置请自行查阅Backtrader)*：
+**局部绘图**的部分选项 *\* 只列举 plotinfo，关于 plotlines 的配置请自行查阅Backtrader*：
 1.  **plot**
    * `bool`
    * 是否绘制此图
