@@ -196,7 +196,7 @@ Backtrader_Bokeh also configures plot's options like above. Backtrader_Bokeh's o
           )
       }
       
-      BacktraderBokeh(plotconfig=plotconfig)
+      bt.Bokeh(plotconfig=plotconfig)
       ```
 12. **usercolumns**
     * `dict`
