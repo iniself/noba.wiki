@@ -187,15 +187,15 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
      * `dict`
      * 用于控制 **局部绘图** 的参数配置（具体见**局部绘图选项**）。Backtrader_Bokeh 的 `plotconfig` 相当于 [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)  中的 **Object-wide plotting options**
      * ```python
-       plotconfig = {
+        plotconfig = {
           'id: sm5': dict(
               subplot=False,
               plotname='sm5 indicator'
           )
-      }
+        }
       
-      BacktraderBokeh(plotconfig=plotconfig)
-      ```
+        bt.Bokeh(plotconfig=plotconfig)
+       ```
 12.  **usercolumns**
      * `dict`
      * 自定义列可以添加到结果列表中，用于显示结果中感兴趣的特殊属性。要使用它，需要传递一个字典，其中键是列的标签，值是一个可调用的值，该值需要一个优化结果来计算属性。该参数只适用于**参数优化模式**
