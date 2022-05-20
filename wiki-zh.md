@@ -9,7 +9,7 @@
 pip install git+https://github.com/iniself/backtrader_bokeh
 ```
 *\* 如果在依赖包安装和使用过程中出现错误提示，建议创建新 Python 环境安装 Backtrader_Bokeh。同时避免如下安装方式：*
-```python
+```
 pip install --force-reinstall git+https://github.com/iniself/backtrader_bokeh
 ```
 
@@ -177,17 +177,17 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    * 是否强制显示所有图例(legend)。当遇到有图列不显示时设置成 `True`
    * `bt.Bokeh(force_plot_legend=True)`
 10.  **hover_tooltip_config**
-    * `str`
+     * `str`
      * 控制鼠标指向图形时的提示内容。在没有传入该参数时，Backtrader_Bokeh 会默认用该数据类型（Data Feed、Indicators、Observer）的默认方式提示。比如 Data Feed 会显示时间、开盘价、收盘价、最高价、最低价、交易量，但如果想显示额外数据，就需要用到这个选项
      * `IND-DATA`: 把 Indicators 的数据添加到主图 (Data Feed) 的 tooltip 
      * `DATA-OBS`: 把主图数据添加到 Observer 
      * `IND-OBS`:   把 Indicators 的数据添加到 Observer
      * ……
 11.  **plotconfig**
-    * `dict`
-    * 用于控制 **局部绘图** 的参数配置（具体见**局部绘图选项**）。Backtrader_Bokeh 的 `plotconfig` 相当于 [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)  中的 **Object-wide plotting options**
-    * ```python
-      plotconfig = {
+     * `dict`
+     * 用于控制 **局部绘图** 的参数配置（具体见**局部绘图选项**）。Backtrader_Bokeh 的 `plotconfig` 相当于 [Plotting - Backtrader](https://backtrader.com/docu/plotting/plotting/)  中的 **Object-wide plotting options**
+     * ```python
+       plotconfig = {
           'id: sm5': dict(
               subplot=False,
               plotname='sm5 indicator'
@@ -197,19 +197,19 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
       BacktraderBokeh(plotconfig=plotconfig)
       ```
 12.  **usercolumns**
-    * `dict`
-    * 自定义列可以添加到结果列表中，用于显示结果中感兴趣的特殊属性。要使用它，需要传递一个字典，其中键是列的标签，值是一个可调用的值，该值需要一个优化结果来计算属性。该参数只适用于**参数优化模式**
-    * ```python
-      def get_pnl_gross(strats):
+     * `dict`
+     * 自定义列可以添加到结果列表中，用于显示结果中感兴趣的特殊属性。要使用它，需要传递一个字典，其中键是列的标签，值是一个可调用的值，该值需要一个优化结果来计算属性。该参数只适用于**参数优化模式**
+     * ```python
+       def get_pnl_gross(strats):
           a = strats[0].analyzers.tradeanalyzer.get_analysis()
           return a.pnl.gross.total if 'pnl' in a else 0
       
-      b = bt.Bokeh(style='bar', scheme=bt.schemes.Tradimo())
-      browser = bt.Opt(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
-      browser.start()
-      ```
+        b = bt.Bokeh(style='bar', scheme=bt.schemes.Tradimo())
+        browser = bt.Opt(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
+        browser.start()
+        ```
 13.  **其他主题参数**
-    * ```python
+     * ```python
           def _set_params(self):
               self.multiple_tabs = False
               self.show_headline = True
@@ -296,14 +296,14 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
               self.y_range_padding = 0.5
               # position of y axis for volume
               self.vol_axis_location = 'right'
-      ```
-    * 主题参数可以直接在 `cerebro.addanalyzer()` 和 `bt.Bokeh()`中传入这些参数。或则可以在主题构建函数中传入：
-      * ```python
-        bt.Bokeh(overtool_timeformat='%F %R:%S')
         ```
-      * ```python
-        bt.Bokeh(scheme=Blackly(overtool_timeformat='%F %R:%S'))
-        ```
+     * 主题参数可以直接在 `cerebro.addanalyzer()` 和 `bt.Bokeh()`中传入这些参数。或则可以在主题构建函数中传入：
+       * ```python
+         bt.Bokeh(overtool_timeformat='%F %R:%S')
+          ```
+       * ```python
+         bt.Bokeh(scheme=Blackly(overtool_timeformat='%F %R:%S'))
+          ```
         
 ## “局部绘图”选项
 
