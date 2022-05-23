@@ -55,7 +55,7 @@ from backtrader_bokeh import bt
 
   ```python
   from backtrader_bokeh import bt
-  	...
+    ...
     ...
     
   plot = bt.Bokeh(style = 'bar', scheme=bt.schemes.Blackly(), force_plot_legend=True) # bt.schemes.Blackly 是样式主题
@@ -68,8 +68,8 @@ from backtrader_bokeh import bt
 
   ```python
   from backtrader_bokeh import bt
-  	...
-  	...
+    ...
+    ...
   	
   cerebro.optstrategy(MyStrategy, buydate=range(40, 180, 30))  	
   result = cerebro.run(optreturn=False)
@@ -82,7 +82,7 @@ from backtrader_bokeh import bt
 # 新特性
 **会在这里集中介绍一些不好单独放入其他内容的 Backtrader_Bokeh 内容**
 * **额外的 DataFeeds 数据如何被绘制：**  
-  通过继承 DataFeeds 类的方法，然后修改 lines 参数，你可以增加 DataFeeds 数据列，但 Backtrader 并不会绘制这些列数据，你只能在策略中使用它。从 Backtrader_Bokeh `v0.09` 版本后，你可以实现这一绘图功能，并且不需要做额外的工作
+  通过继承 DataFeeds 类的方法，然后修改 lines 参数，你可以增加 DataFeeds 数据列，但 Backtrader 并不会绘制这些列数据，你只能在策略中使用它。从 Backtrader_Bokeh `v0.0.9` 版本后，你可以实现这一绘图功能，并且不需要做额外的工作
   ```python
   from backtrader_bokeh import bt
   class MyYahooData(bt.feeds.YahooFinanceCSVData):
@@ -96,6 +96,21 @@ from backtrader_bokeh import bt
     ...
   ```
   通过上面可以看到，绘制附加的数据线不需要你做任何额外的工作，除非你想通过 `extradataline` 这个选项来定制数据线的绘制方式，一般来说，不设置就默认的也可以
+
+* **设置特殊的交易规则：**   
+  不同的证券市场有不同的规则：比如中国大陆的 A 股有涨停限制。从 Backtrader_Bokeh `v0.1.0` 版本后支持对这些交易规则进行设置。目前可以设置的是“涨停限制”、“是否可以做空”和“是否有最小购买数限制”。如果不做如下设置，默认的规则是**没有涨停限制**、**可以做空**和**无最小购买数限制**
+  ```python
+  cerebro.broker.set_rule({
+    'limit':0.2, # 20%的涨跌停限制
+    'short':False, #不能做空
+    'least':100, #购买时每手的最小单位
+  })
+  ```
+  * 当 `'limit':0.2` 时，如果遇到涨停行情不能买入股票，遇到跌停行情不能卖出股票。*\*虽然涨跌停时当日不能交易股票，但该订单会持续有效，如果你想限制该订单有效期，则传入 **`valid`** 选项，举例：`self.buy(size=1000, valid=timedelta(3))`* 
+
+  * 当 `'short':False` 时，仅能在**已有**的仓位数内卖出证券。举例：如果你的仓位数是 100 手，但你的卖单是 150 手，则会自动按照 100 手的卖单进行交易，多出的 50 手**自动作废**。当仓位数是 0 时，则整个卖单作废。*\*打印 `order` 时增加 `Adj Size` 显示调整后的订单数量*
+
+  * 当 `'least':100` 时，购买数量只能是该参数的整数倍。举例：订单数量是680，那么最终会成交的数量是 6 手 600 份，多出的 80 份会**自动作废**。*\*打印 `order` 时增加 `Adj Size` 显示调整后的订单数量*
   
 
 # 参数列表
