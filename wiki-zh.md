@@ -17,7 +17,7 @@ pip install --force-reinstall git+https://github.com/iniself/backtrader_bokeh
 
 使用 Backtrader_Bokeh 非常容易，它对原 Backtrader 是无侵入的，你只需要在你的 Python 文件中如下引入就可以获得 Backtrader_Bokeh 所带来诸多好处。包括：
 1. 一个 Bokeh 可视化的后端
-2. 通过**补丁方式**解决 Backtrader 的错误。*\* 不会修改 Backtrader 的原文件*
+2. 通过**补丁方式**增加 Backtrader 的功能及解决 Backtrader 的错误。*\* 不会修改 Backtrader 的原文件*
 3. 更简单的 Api 调用
    
 ```python
