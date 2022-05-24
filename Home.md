@@ -19,7 +19,7 @@ pip install --force-reinstall git+https://github.com/iniself/backtrader_bokeh
 # Quickstart
 Backtrader_Bokeh is very easy. You only need to import Backtrader_Bokeh in your Python file as follows. That's all , then you can to get Backtrader_Bokeh brings many benefits, include:
 1. Get a powerful backend via Bokeh
-2. Fix many bugs of Backtrader through Backtrader_Bokeh's patch, instead of modifying the source code of backtrader
+2. Enhance Backtrader and fix many bugs of Backtrader through Backtrader_Bokeh's patch, instead of modifying the source code of backtrader
 3. A set of easier and clearer Api 
 
 ```python
@@ -58,7 +58,7 @@ There are many ways to use Backtrader_Bokeh. This wiki only introduces three kin
 
   ```python
   from backtrader_bokeh import bt
-  	...
+    ...
     ...
     
   plot = bt.Bokeh(style = 'bar', scheme=bt.schemes.Blackly(), force_plot_legend=True) # bt.schemes.Blackly is style of scheme
@@ -68,8 +68,8 @@ There are many ways to use Backtrader_Bokeh. This wiki only introduces three kin
 * **Optstrategy Mode** is the backtest which has multi sets of strategy's argument:
   ```python
   from backtrader_bokeh import bt
-  	...
-  	...
+     ...
+     ...
   	
 
   cerebro.optstrategy(MyStrategy, buydate=range(40, 180, 30))	
@@ -378,7 +378,7 @@ It has been said in **pre knowledge**, **Object-Wide plotting** options are the 
    cerebro.plot(b)
    ```
 Example of **Object-Wide plotting** options *\*  just part of plotinfo，more plotinfo and plotlines pls refer Backtrader* :
-1.  **plot**
+1. **plot**
    * `bool`
    * Whether the object has to be plotted
    * `plot=True`
