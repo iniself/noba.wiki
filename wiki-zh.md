@@ -375,7 +375,7 @@ Backtrader_Bokeh 也是以这样的分类来配置绘图选项的。在继承了
    cerebro.plot(b)
    ```
 **局部绘图**的部分选项 *\* 只列举 plotinfo，关于 plotlines 的配置请自行查阅Backtrader*：
-1.  **plot**
+1. **plot**
    * `bool`
    * 是否绘制此图
    * `plot=True`
