@@ -2,9 +2,10 @@ Welcome to the backtrader_bokeh wiki!
 
 Everyone who has used backtrader knows that it's plot backend is Matplotlib. The advantage is that Matplotlib is the default backend of backtrader, but the disadvantage is that Matplotlib is relatively weak in interaction and other aspects. How can the strategy data and analysis results be display in the browser? The answer is **[Backtrader_Bokeh](https://github.com/iniself/backtrader_bokeh)** which combined Backtrader and Bokeh。 Check the [example](https://iniself.github.io/backtrader_bokeh/) , you can see the plot effect via Backtrader_Bokeh.   *\* just present part of demos, all demos pls run `*.py` in [demos](https://github.com/iniself/backtrader_bokeh/tree/main/demos/)*
 
-Backtrader_Bokeh inherited from [backtrader_plotting](https://github.com/verybadsoldier/backtrader_plotting) and [btplotting](https://github.com/happydasch/btplotting). In the meantime, corrected their problems and plan to launch a series of new features more suitable for the quantitative framework backtrader. Welcome to GitHub for issue and discussion, and ***star is also important***. If you want to support the development of Backtrader_Bokeh, consider to support this project via ETH: 0x0275779f70179748C6fCe1Fe5D7638DfA7e3F986
+Backtrader_Bokeh inherited from [backtrader_plotting](https://github.com/verybadsoldier/backtrader_plotting) and [btplotting](https://github.com/happydasch/btplotting). In the meantime, corrected their problems and plan to launch a series of new features more suitable for the quantitative framework backtrader. Welcome to GitHub for issue and discussion, and ***star is also important***. If you want to support the development of Backtrader_Bokeh, consider to support this project via ETH: **0x0275779f70179748C6fCe1Fe5D7638DfA7e3F986**
 
 Telegram Channel: [Aui_Say](https://t.me/aui_say)
+Discord Server: [Aui and Friends](https://discord.gg/dhp8uzKSfR)
 
 # Installation
 ```
@@ -113,6 +114,34 @@ There are many ways to use Backtrader_Bokeh. This wiki only introduces three kin
   * If `'short':false`, securities can only be sold within the position size. For example: if your position is 10000, but your sales order is 15000, the transaction will be carried out automatically to 10000, and the extra 5000 **will be automatically canceled**. If carried amount is zero, the whole sales order will be canceled. *\* when printing order, the **'adj size'** should display the adjusted order amount*
 
   * If `'least':100`, the purchase amount can only be an integer multiple of this parameter. For example: if the amount of orders is 680, the final amount of transactions will be 600, and the extra 80 will be **automatically canceled**. *\* when printing order, the **'adj size'** should display the adjusted order amount*
+
+* **LogTab:**  
+In addition to plot, we often need to some additional informations. At this time, the usual method is to use `print` to print the information in the terminal. However, this kind of method is very unfriendly, so we put these informations to the **Logtab** web page instead of treminal:
+  * Different print contents will be displayed in different tables on the **Logtab** page
+  * Support to display other relevant information, such as the log title
+  * Support different levels of log control. *\*CRITICAL, FATAL, ERROR, WARNING, WARN, INFO, DEBUG, NOTSET*
+  * Can sort the log table etc.
+  * Others
+
+  How to use LogTab：
+  ```python
+  from backtrader_bokeh import bt
+
+  class MyStrategy(bt.Strategy):
+      def next(self):
+          open([self.data.open[0]]) # default info level
+          close.info([self.data.open[0]])
+
+  if __name__ == '__main__':
+      # get logger with default log level INFO
+      open = bt.getlogger(['open'], name='Open Price') # name is the title of log table
+      close = bt.getlogger(['close'], name='Close Price',  stdout=True, level=logging.DEBUG) # Stdout controls whether the results are printed in the terminal at the same time, default is false. Level is the  log level. For details, see the logging module
+      ...
+      cerebro.run()
+
+      p = bt.Bokeh(style='bar', use_default_tabs=False,  tabs=[bt.tabs.LogTabs(2)]) # number 2 is the how many table in one row
+      cerebro.plot(p)    
+  ```
 
 # List of Options 
 
